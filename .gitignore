@@ -1,0 +1,12 @@
+bin/
+obj/
+*.dll
+*.exe
+__pycache__/
+Depot.txt
+Songs/
+Builtin/
+config.json
+Best*.txt
+ClearRank*.txt
+ffmpeg.path
