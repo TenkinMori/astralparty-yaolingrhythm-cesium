@@ -4,11 +4,8 @@ namespace YaolingRhythm {
  internal static class Timing {
   internal static int SpeedFromTravel(int ms)=>Math.Max(1,Math.Min(10,(int)Math.Round(3600.0/Math.Max(400,Math.Min(3000,ms)))));
   internal static int NextSpeed(int current)=>current>=10?1:current+1;
-  internal static float DepthPerMs(int level,int bpm){
-   // Legacy SingleNoteController uses beatBegin - CurrentBeat, not elapsed seconds.
-   if(bpm<1||bpm>1000)bpm=120;
-   return level*5f*bpm/60000f;
-  }
+  // 90 track units in 600 ms at x10, independent of the chart tempo.
+  internal static float DepthPerMs(int level)=>level*0.015f;
   // Same order as the original pass, AC and AP sprites.
   internal static int ClearRank(bool success,int[] hits){
    if(!success||hits[0]+hits[1]+hits[2]+hits[3]+hits[4]==0)return 0;

@@ -9,12 +9,12 @@ using CesiumLoader.SDK.Manifests;
 using CesiumLoader.SDK.Inputs;
 using CesiumLoader.SDK.Audio;
 
-[assembly:ModManifest("妖灵音律","0.5.11","TenkinMori","按 / 打开游戏内音游 · 4K，支持自制谱、osu!mania 与标准转谱。",Permissions=ModPermission.ReadGameState|ModPermission.FileWrite|ModPermission.Input|ModPermission.UI|ModPermission.FileSystem,SdkVersion="4.5.1",Platforms=ModPlatform.Windows)]
+[assembly:ModManifest("妖灵音律","0.5.12","TenkinMori","按 / 打开游戏内音游 · 4K，支持自制谱、osu!mania 与标准转谱。",Permissions=ModPermission.ReadGameState|ModPermission.FileWrite|ModPermission.Input|ModPermission.UI|ModPermission.FileSystem,SdkVersion="4.5.1",Platforms=ModPlatform.Windows)]
 namespace YaolingRhythm {
  public static class ModEntry {public static void Main()=>ModBase.Run(new RhythmMod(),10000,"YaolingRhythm");}
  public sealed partial class RhythmMod:ModBase {
   public override string Name=>"妖灵音律";
-  public override string Version=>"0.5.11";
+  public override string Version=>"0.5.12";
   public override string Author=>"TenkinMori";
   public override string Description=>"按 / 打开游戏内音游 · 4K，支持自制谱、osu!mania 与标准转谱。";
   string root,songs,library,key4,key7,status="";
@@ -174,7 +174,7 @@ namespace YaolingRhythm {
    for(int i=0;i<count;i++)keys[i]=Code(map[i]);
    missedHolds.Clear();
    hp=Timing.FullHealth;cursor=streak=maxCombo=earned=0;hits=new int[5];began=false;hitTime=-3000;
-   depthPerMs=Timing.DepthPerMs(speed,song.bpm);
+   depthPerMs=Timing.DepthPerMs(speed);
    lookAhead=(int)Math.Ceiling(90f/depthPerMs)+100;
    stage.Prepare(song.notes,lookAhead);
    origin=Time.realtimeSinceStartup+3f;
