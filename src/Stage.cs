@@ -151,10 +151,17 @@ sealed class Stage {
  public void Countdown(int n){if(combo)combo.text=n==0?"":n.ToString();}
  bool select;
  GameObject[] items;
+ static string ResourceDirectory(string dir){
+  string local=Path.Combine(dir,"Bundles");
+  if(Directory.Exists(local))return local;
+  string legacy=Path.Combine(dir,"Depot.txt");
+  if(File.Exists(legacy))return File.ReadAllText(legacy).Trim();
+  throw new DirectoryNotFoundException("缺少妖灵音律资源，请解压完整发布包到 "+dir);
+ }
  public void MenuLoad(string dir){
   select=true;
   var lines=File.ReadAllLines(Path.Combine(dir,"SelectMusic.txt"));
-  string baseDir=File.ReadAllText(Path.Combine(dir,"Depot.txt")).Trim();
+  string baseDir=ResourceDirectory(dir);
   for(int i=1;i<lines.Length;i++)Bundle(baseDir,lines[i]);
   path=Bundle(baseDir,lines[0]).GetAllScenePaths()[0];
   loading=SceneManager.LoadSceneAsync(path,LoadSceneMode.Additive);
@@ -267,7 +274,7 @@ sealed class Stage {
  public void Load(string dir,int lanes){
   select=false;count=lanes;
   var lines=File.ReadAllLines(Path.Combine(dir,"Music.txt"));
-  string baseDir=File.ReadAllText(Path.Combine(dir,"Depot.txt")).Trim();
+  string baseDir=ResourceDirectory(dir);
   for(int i=1;i<lines.Length;i++)Bundle(baseDir,lines[i]);
   prefab=lanes==4?Asset(dir,baseDir,"SingleNoteSp_PC","5"):Asset(dir,baseDir,"SingleNoteSp_Mobile","e");
   anchor=Asset(dir,baseDir,"LongNoteAnchor","5");

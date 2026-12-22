@@ -6,7 +6,7 @@
 
 从 Releases 下载压缩包，解压到 AstralParty_ModLoader/mods 下，保留 YaolingRhythm 文件夹。更新前请备份自己的配置。
 
-**运行需要 Windows、CesiumLoader SDK 4.5.1 对应的加载器，以及与清单匹配的旧版游戏资源。** 在 YaolingRhythm 目录创建 Depot.txt，第一行填写本机旧版 StreamingAssets/aa/StandaloneWindows64 的绝对路径。请确认存在 SelectMusic.txt 和 Music.txt 清单中列出的 bundle。发布包不含游戏资源、内置歌曲和谱面。已有安装可沿用原来的 Depot.txt、Builtin 和 Songs。
+**运行需要 Windows 和与 CesiumLoader SDK 4.5.1 兼容的加载器。** 从 v0.5.11 开始，完整发布包包含 Bundles 游戏资源、6 首原版歌曲、试听和 24 张原版谱面。当前仅显示 4K 的 EZ 和 HD，共 12 张。无需另装旧版客户端或编辑 Depot.txt。自定义歌曲和个人成绩不随包分发，覆盖更新时请保留自己的 Songs 目录。源码仓库不含资源，从源码构建时可沿用完整发布包的 Bundles 和 Builtin。
 
 ## 游玩
 
@@ -27,3 +27,4 @@ dotnet build src -c Release "-p:SDKDir=$env:SDKDir" "-p:GameRefs=$env:GameRefs" 
 Set-Location YaolingRhythm/YaolingOsu
 & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /codepage:65001 /target:winexe /out:拖拽导入.exe DropForm.cs
 ~~~
+
